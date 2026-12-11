@@ -1,61 +1,23 @@
-import { Provider } from "@/components/ui/provider";
 import type { Metadata } from "next";
-import { inter, pangaia, suisse } from "../fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Home - Agrify",
-  description:
-    "Helping Farmers improve yield, access debt-free finance, and qualify for international exports.",
-  openGraph: {
-    title: "Home - Agrify",
-    description:
-      "Improve the Traceability of Your Food Product with Regenerative Intelligence",
-    images: [
-      {
-        url: "https://i.imgur.com/s73EgkU.jpeg",
-        alt: "Agrify helping farmers improve yield",
-        width: 1280,
-        height: 672,
-      },
-    ],
-    locale: "en_US",
-    type: "website",
-    url: "https://agrifyafrica.xyz/",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Home - Agrify",
-    description:
-      "Improve the Traceability of Your Food Product with Regenerative Intelligence",
-    images: "https://i.imgur.com/s73EgkU.jpeg",
-    creator: "@agrifyafrica",
-  },
+  metadataBase: new URL("https://agrifyafrica.xyz"),
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html suppressHydrationWarning lang="en">
+    <html lang="en">
       <head>
-        {/* Preload critical Hero images */}
-        <link rel="preload" href="/images/hero.png" as="image" />
-        <link rel="preload" href="/images/phone.svg" as="image" />
-        <link rel="preload" href="/images/yaji.svg" as="image" />
-        <link rel="preload" href="/images/basket.svg" as="image" />
-
-        {/* Preconnect to external domains */}
-        <link rel="preconnect" href="https://res.cloudinary.com" />
-        <link rel="preconnect" href="https://i.imgur.com" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font -- App Router root layout applies to every route. */}
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&family=Geist:wght@400..600&display=swap"
+        />
       </head>
-      <body
-        className={`${inter.variable} ${pangaia.variable} ${suisse.variable} antialiased`}
-      >
-        <Provider>{children}</Provider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
