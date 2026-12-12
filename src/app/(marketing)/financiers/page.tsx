@@ -1,7 +1,8 @@
+import { VisitPhotos } from "@/components/marketing/VisitPhotos";
+import { emailLink, roleDestinations } from "@/components/marketing/links";
 import { ProductHero } from "@/components/marketing/ProductHero";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { LeadForm } from "@/components/marketing/LeadForm";
 
 export const metadata: Metadata = {
   title: "Agrify for financiers — Lend against evidence, not guesswork",
@@ -14,10 +15,9 @@ export default function FinanciersPage() {
     <main id="main" tabIndex={-1}>
       <ProductHero
         image="/marketing/hero/financiers.webp"
-        label="Financier workspace"
         title={<>Lend against evidence, <br />not guesswork</>}
         description="See verified production and stored inventory before you lend. Agrify does not lend; you make every decision."
-        action={{ href: "#join", label: "Request a demo" }}
+        action={{ href: roleDestinations.financier, label: "Get started", opensEmail: true }}
       />
       <section className="gains-sec">
         <div className="wrap gains">
@@ -97,8 +97,8 @@ export default function FinanciersPage() {
                     <div className="w-kv c2"><span>Crop photos</span><b>3 added</b></div>
                     <div className="w-kv c3"><span>Storage conditions</span><b>In progress</b></div>
                   </div>
-                  <div className="w-photos" aria-hidden="true"><i /><i /><i /></div>
-                  <span className="w-btn">Submit visit report</span>
+                  <VisitPhotos />
+                  <span className="w-btn w-btn--ink">Submit visit report</span>
                 </div>
               </div>
               <h3>Commission field checks</h3>
@@ -187,26 +187,13 @@ export default function FinanciersPage() {
               </ul>
             </article>
           </div>
-          <div className="actions"><a className="btn btn--quiet" href="#join">Talk to us about Pro</a></div>
-        </div>
-      </section>
-      <section className="sec join-sec" id="join">
-        <div className="wrap join">
-          <div className="join__text" data-reveal="">
-            <h2>Let’s explore a pilot together.</h2>
-            <p>Tell us where you lend and what you’d like to test.</p>
-          </div>
-          <div className="join__form" data-reveal="" style={{ "--d": "100ms" } as CSSProperties}>
-            <div className="f-card">
-              <LeadForm kind="financier" />
-            </div>
-          </div>
+          <div className="actions"><a className="btn btn--quiet" href={emailLink("Agrify Pro enquiry")} aria-label="Talk to us about Pro by email">Talk to us about Pro</a></div>
         </div>
       </section>
       <section className="sec sec--center cta" id="contact">
-        <div className="wrap" data-reveal="">
+        <div className="wrap" id="join" data-reveal>
           <h2>Better data. Better lending decisions.</h2>
-          <div className="actions actions--center"><a className="btn" href="#join">Request a demo</a></div>
+          <div className="actions actions--center"><a className="btn" href={roleDestinations.financier} aria-label="Get started by email">Get started</a></div>
         </div>
       </section>
     </main>

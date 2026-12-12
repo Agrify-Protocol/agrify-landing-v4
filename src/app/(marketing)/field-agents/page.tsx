@@ -1,7 +1,8 @@
+import { VisitPhotos } from "@/components/marketing/VisitPhotos";
+import { roleDestinations } from "@/components/marketing/links";
 import { ProductHero } from "@/components/marketing/ProductHero";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { LeadForm } from "@/components/marketing/LeadForm";
 
 export const metadata: Metadata = {
   title: "Agrify for field agents — Be the trusted eyes on the ground",
@@ -14,10 +15,9 @@ export default function FieldAgentsPage() {
     <main id="main" tabIndex={-1}>
       <ProductHero
         image="/marketing/hero/field-agents.webp"
-        label="Field agent app"
         title={<>Be the trusted eyes <br />on the ground</>}
         description="Register farmers, walk boundaries and carry out the checks buyers and lenders ask for."
-        action={{ href: "#join", label: "Apply now" }}
+        action={{ href: roleDestinations.fieldAgent, label: "Apply now", opensEmail: true }}
       />
       <section className="gains-sec">
         <div className="wrap gains">
@@ -165,8 +165,8 @@ export default function FieldAgentsPage() {
                     <div className="w-kv c2"><span>Crop photos</span><b>3 added</b></div>
                     <div className="w-kv c3"><span>Storage conditions</span><b>In progress</b></div>
                   </div>
-                  <div className="w-photos" aria-hidden="true"><i /><i /><i /></div>
-                  <span className="w-btn">Submit visit report</span>
+                  <VisitPhotos />
+                  <span className="w-btn w-btn--ink">Submit visit report</span>
                 </div>
               </div>
               <h3>Log requested visits</h3>
@@ -266,16 +266,11 @@ export default function FieldAgentsPage() {
           </div>
         </div>
       </section>
-      <section className="sec join-sec" id="join">
-        <div className="wrap join">
-          <div className="join__text" data-reveal="">
-            <h2>Apply to become a field agent.</h2>
-            <p>Tell us where you work. We’ll call you to talk through the role.</p>
-          </div>
-          <div className="join__form" data-reveal="" style={{ "--d": "100ms" } as CSSProperties}>
-            <div className="f-card">
-              <LeadForm kind="agent" />
-            </div>
+      <section className="sec sec--center cta" id="contact">
+        <div className="wrap" id="join" data-reveal>
+          <h2>Know your area? Become a field agent.</h2>
+          <div className="actions actions--center">
+            <a className="btn" href={roleDestinations.fieldAgent} aria-label="Apply now by email">Apply now</a>
           </div>
         </div>
       </section>
