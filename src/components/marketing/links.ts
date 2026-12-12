@@ -1,11 +1,17 @@
 export const contactEmail = "delz@agrify.earth";
 
-export function emailLink(subject: string, body?: string) {
-  const draft = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`;
-  return body ? `${draft}&body=${encodeURIComponent(body)}` : draft;
+export function emailLink(subject: string) {
+  return `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}`;
 }
 
-export const demoLink = emailLink("Agrify demo");
+export const getStartedLink = "/get-started";
+
+export const roleDestinations = {
+  farmer: "https://farmer.agrify.earth/",
+  fieldAgent: emailLink("Agrify field agent application"),
+  buyer: "https://marketplace.agrify.earth/",
+  financier: emailLink("Agrify financing partnership enquiry"),
+};
 
 export const productLinks = [
   { href: "/farmers", label: "Farm management" },
@@ -16,7 +22,6 @@ export const productLinks = [
 
 export const siteLinks = {
   about: { href: "/#about", label: "About" },
-  passport: { href: "/#passport", label: "Digital Produce Passport" },
   how: { href: "/#how", label: "How it works" },
   ecosystem: { href: "/#ecosystem", label: "The ecosystem" },
   technology: { href: "/#technology", label: "Technology" },

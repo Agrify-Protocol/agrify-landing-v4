@@ -110,10 +110,21 @@ export function MarketingMotion() {
       observers.push(reveal, live);
       root.classList.add("motion-ready");
 
-      if (ecosystem && playEcosystem) {
-        const visibility = new IntersectionObserver(([entry]) => playEcosystem(entry.isIntersecting), { threshold: 0.35 });
-        visibility.observe(ecosystem);
-        observers.push(visibility);
+      const ecosystemList = ecosystem?.querySelector(".ecosys__list");
+      if (ecosystemList && playEcosystem) {
+        let visibility: IntersectionObserver | undefined;
+        const observeCenterBand = () => {
+          visibility?.disconnect();
+          // Use viewport-height pixels so the band stays centered on wide screens.
+          const inset = window.innerHeight * 0.3;
+          visibility = new IntersectionObserver(([entry]) => playEcosystem(entry.isIntersecting), {
+            rootMargin: `-${inset}px 0px -${inset}px 0px`,
+          });
+          visibility.observe(ecosystemList);
+        };
+        observeCenterBand();
+        window.addEventListener("resize", observeCenterBand, { signal });
+        signal.addEventListener("abort", () => visibility?.disconnect(), { once: true });
       }
     }
 

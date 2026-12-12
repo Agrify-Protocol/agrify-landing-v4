@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Logo } from "./Logo";
-import { demoLink, productLinks, siteLinks } from "./links";
+import { getStartedLink, productLinks, siteLinks } from "./links";
 
 export function MarketingHeader() {
   const pathname = usePathname();
@@ -81,7 +81,6 @@ export function MarketingHeader() {
   const productGroups = [
     { label: "For farms", links: productLinks.slice(0, 2) },
     { label: "For businesses", links: productLinks.slice(2) },
-    { label: "Agrify", links: [siteLinks.passport, siteLinks.how, siteLinks.ecosystem, siteLinks.technology] },
   ];
 
   return (
@@ -155,7 +154,7 @@ export function MarketingHeader() {
             <Link className="nav__item" href={href} key={href} onClick={closeMenus}>{label}</Link>
           ))}
         </nav>
-        <a className="btn btn--sm nav__cta" href={demoLink}>Request a demo</a>
+        <Link className="btn btn--sm nav__cta" href={getStartedLink} onClick={closeMenus}>Get started</Link>
         <button
           ref={mobileButton}
           type="button"
@@ -169,15 +168,17 @@ export function MarketingHeader() {
         </button>
       </div>
       <nav className="nav__sheet" id="mobile-menu" aria-label="Main" inert={!mobileOpen}>
-        <p className="label">Products</p>
-        {productLinks.map(({ href, label }) => (
-          <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenus}>{label}</Link>
+        {productGroups.map(({ label, links }) => (
+          <Fragment key={label}>
+            <p className="label">{label}</p>
+            {links.map(({ href, label }) => (
+              <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined} onClick={closeMenus}>
+                {label}
+              </Link>
+            ))}
+          </Fragment>
         ))}
-        <p className="label">Agrify</p>
-        {[siteLinks.passport, siteLinks.how, siteLinks.technology].map(({ href, label }) => (
-          <Link key={href} href={href} onClick={closeMenus}>{label}</Link>
-        ))}
-        <a className="btn" href={demoLink} onClick={closeMenus}>Request a demo</a>
+        <Link className="btn" href={getStartedLink} onClick={closeMenus}>Get started</Link>
       </nav>
     </header>
   );

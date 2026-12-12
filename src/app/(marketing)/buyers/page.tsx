@@ -1,4 +1,4 @@
-import { emailLink } from "@/components/marketing/links";
+import { roleDestinations } from "@/components/marketing/links";
 import { ProductHero } from "@/components/marketing/ProductHero";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
@@ -14,10 +14,9 @@ export default function BuyersPage() {
     <main id="main" tabIndex={-1}>
       <ProductHero
         image="/marketing/hero/buyers.webp"
-        label="Sourcing intelligence"
         title={<>Source smarter, <br />with evidence on every lot</>}
         description="Verified suppliers, sourcing requests and plot-level traceability in one workspace. Find farms that meet your specification, compare offers and pay through escrow."
-        action={{ href: emailLink("Sourcing request"), label: "Submit sourcing request" }}
+        action={{ href: roleDestinations.buyer, label: "Submit sourcing request" }}
       />
       <section className="gains-sec">
         <div className="wrap gains">
@@ -175,7 +174,7 @@ export default function BuyersPage() {
       <section className="sec sec--center cta" id="contact">
         <div className="wrap" data-reveal="">
           <h2>Find supply you can trust.</h2>
-          <div className="actions actions--center"><a className="btn" href={emailLink("Sourcing request")}>Submit sourcing request</a></div>
+          <div className="actions actions--center"><a className="btn" href={roleDestinations.buyer}>Submit sourcing request</a></div>
         </div>
       </section>
     </main>

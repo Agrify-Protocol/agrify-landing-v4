@@ -1,6 +1,8 @@
+import { ProducePassportCover } from "@/components/marketing/ProducePassportCover";
+import { VoiceWaveform } from "@/components/marketing/VoiceWaveform";
 import Image from "next/image";
 import { PartnerLogos } from "@/components/marketing/PartnerLogos";
-import { demoLink } from "@/components/marketing/links";
+import { getStartedLink } from "@/components/marketing/links";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -15,10 +17,10 @@ export default function HomePage() {
   return (
     <main id="main" tabIndex={-1}>
       <section className="hero" id="top" data-dark="">
-        <Image unoptimized loading="eager" className="hero__img" alt="" width={2912} height={1632} fetchPriority="high" src="/marketing/hero/home.webp" />
+        <Image unoptimized loading="eager" className="hero__img" alt="" width={3840} height={2147} fetchPriority="high" src="/marketing/hero/home.webp" />
         <div className="wrap hero__copy">
           <h1>AI-powered farm intelligence for traceable, profitable and sustainable farming</h1>
-          <div className="actions"><a className="btn btn--outline" href="#about">Learn more</a></div>
+          <div className="actions"><a className="btn btn--white" href="#about">Learn more</a></div>
         </div>
       </section>
       <PartnerLogos />
@@ -30,7 +32,6 @@ export default function HomePage() {
       <section className="sec" id="ecosystem">
         <div className="wrap">
           <div className="head" data-reveal="">
-            <p className="eyebrow">The Agrify ecosystem</p>
             <h2>One verified record. <br />Everyone who depends on it.</h2>
             <p>Each player works in an Agrify product built for them, and all of them read from the same verified record.</p>
           </div>
@@ -116,7 +117,7 @@ export default function HomePage() {
     <rect x="6" y="2" width={4} height="7.5" rx="2" />
     <path d="M3.5 7.5a4.5 4.5 0 0 0 9 0M8 12v2" />
   </svg>
-</span><span className="sv-wave"><i style={{ "--h": "30%", "--k": "0" } as CSSProperties} /><i style={{ "--h": "99%", "--k": "1" } as CSSProperties} /><i style={{ "--h": "48%", "--k": "2" } as CSSProperties} /><i style={{ "--h": "95%", "--k": "3" } as CSSProperties} /><i style={{ "--h": "65%", "--k": "4" } as CSSProperties} /><i style={{ "--h": "86%", "--k": "5" } as CSSProperties} /><i style={{ "--h": "79%", "--k": "6" } as CSSProperties} /><i style={{ "--h": "73%", "--k": "7" } as CSSProperties} /><i style={{ "--h": "90%", "--k": "8" } as CSSProperties} /><i style={{ "--h": "58%", "--k": "9" } as CSSProperties} /><i style={{ "--h": "97%", "--k": "10" } as CSSProperties} /><i style={{ "--h": "40%", "--k": "11" } as CSSProperties} /><i style={{ "--h": "100%", "--k": "12" } as CSSProperties} /><i style={{ "--h": "38%", "--k": "13" } as CSSProperties} /><i style={{ "--h": "98%", "--k": "14" } as CSSProperties} /><i style={{ "--h": "55%", "--k": "15" } as CSSProperties} /><i style={{ "--h": "92%", "--k": "16" } as CSSProperties} /><i style={{ "--h": "71%", "--k": "17" } as CSSProperties} /><i style={{ "--h": "81%", "--k": "18" } as CSSProperties} /><i style={{ "--h": "84%", "--k": "19" } as CSSProperties} /><i style={{ "--h": "67%", "--k": "20" } as CSSProperties} /><i style={{ "--h": "94%", "--k": "21" } as CSSProperties} /><i style={{ "--h": "51%", "--k": "22" } as CSSProperties} /><i style={{ "--h": "99%", "--k": "23" } as CSSProperties} /><i style={{ "--h": "33%", "--k": "24" } as CSSProperties} /><i style={{ "--h": "100%", "--k": "25" } as CSSProperties} /><i style={{ "--h": "45%", "--k": "26" } as CSSProperties} /><i style={{ "--h": "96%", "--k": "27" } as CSSProperties} /></span><small>0:07</small></div>
+</span><VoiceWaveform compact /><small>0:07</small></div>
                     <p className="sv-quote">“I sprayed one bottle of Lambda on the north plot.”</p>
                     <div className="sv-tags"><span className="w-tag">Lambda-cyhalothrin</span><span className="w-tag">1 L</span><span className="w-tag">North plot</span></div>
                   </div>
@@ -215,7 +216,6 @@ export default function HomePage() {
       <section className="sec" id="how">
         <div className="wrap">
           <div className="head" data-reveal="">
-            <p className="eyebrow">How it works</p>
             <h2>From farm activity <br />to verified evidence</h2>
             <p>Farmers record their work by voice, in their own language. Agrify turns it into structured records, checks them against satellites and field agents, and produces evidence that is ready to share.</p>
           </div>
@@ -233,7 +233,7 @@ export default function HomePage() {
                     <div><b>Growing · question 2 of 3</b><small>What pesticide did you use?</small></div>
                   </div>
                   <div className="w-rec">
-                    <div className="s-wave" aria-hidden="true"><i style={{ "--k": "0", "--h": "0.25" } as CSSProperties} /><i style={{ "--k": "1", "--h": "0.86" } as CSSProperties} /><i style={{ "--k": "2", "--h": "0.32" } as CSSProperties} /><i style={{ "--k": "3", "--h": "0.41" } as CSSProperties} /><i style={{ "--k": "4", "--h": "0.52" } as CSSProperties} /><i style={{ "--k": "5", "--h": "0.84" } as CSSProperties} /><i style={{ "--k": "6", "--h": "0.72" } as CSSProperties} /><i style={{ "--k": "7", "--h": "0.48" } as CSSProperties} /><i style={{ "--k": "8", "--h": "0.31" } as CSSProperties} /><i style={{ "--k": "9", "--h": "0.44" } as CSSProperties} /><i style={{ "--k": "10", "--h": "0.94" } as CSSProperties} /><i style={{ "--k": "11", "--h": "0.36" } as CSSProperties} /><i style={{ "--k": "12", "--h": "0.71" } as CSSProperties} /><i style={{ "--k": "13", "--h": "0.25" } as CSSProperties} /><i style={{ "--k": "14", "--h": "0.63" } as CSSProperties} /><i style={{ "--k": "15", "--h": "0.50" } as CSSProperties} /><i style={{ "--k": "16", "--h": "0.90" } as CSSProperties} /><i style={{ "--k": "17", "--h": "0.56" } as CSSProperties} /><i style={{ "--k": "18", "--h": "0.36" } as CSSProperties} /><i style={{ "--k": "19", "--h": "0.48" } as CSSProperties} /><i style={{ "--k": "20", "--h": "0.58" } as CSSProperties} /><i style={{ "--k": "21", "--h": "0.93" } as CSSProperties} /><i style={{ "--k": "22", "--h": "0.43" } as CSSProperties} /><i style={{ "--k": "23", "--h": "0.49" } as CSSProperties} /><i style={{ "--k": "24", "--h": "0.26" } as CSSProperties} /><i style={{ "--k": "25", "--h": "0.82" } as CSSProperties} /><i style={{ "--k": "26", "--h": "0.41" } as CSSProperties} /><i style={{ "--k": "27", "--h": "0.87" } as CSSProperties} /><i style={{ "--k": "28", "--h": "0.41" } as CSSProperties} /><i style={{ "--k": "29", "--h": "0.32" } as CSSProperties} /><i style={{ "--k": "30", "--h": "0.58" } as CSSProperties} /><i style={{ "--k": "31", "--h": "0.72" } as CSSProperties} /><i style={{ "--k": "32", "--h": "0.84" } as CSSProperties} /><i style={{ "--k": "33", "--h": "0.44" } as CSSProperties} /></div>
+                    <VoiceWaveform />
                     <time>0:07</time>
                   </div>
                   <div className="w-line"><span className="w-chip ">Recorded in Yorùbá</span><span className="w-chip lav">Translated</span></div>
@@ -300,171 +300,10 @@ export default function HomePage() {
               <h3>Validate</h3>
               <p>Every plot is checked against satellite imagery back to 2020, and by field agents on the ground.</p>
             </article>
-            <article className="tile" data-reveal="" style={{ "--d": "90ms" } as CSSProperties}>
+            <article className="tile" id="passport" data-reveal="" style={{ "--d": "90ms" } as CSSProperties}>
               <div className="tile__panel">
                 <div className="w w-pass" data-live="">
-                  <div className="w-pass__card">
-                    <small>Digital Produce Passport</small>
-                    <b>Soybean · 4.6 t</b>
-                    <span>2026 season · Greenfield Farms</span>
-                    <div className="w-pass__q">
-                      <svg className="s-qr" viewBox="-2 -2 25 25" aria-label="QR code">
-                        <rect x="-2" y="-2" width={25} height={25} rx="2.5" fill="#fff" />
-                        <g fill="#0d0d0d">
-                          <rect x="11" y="0" width={1} height={1} />
-                          <rect x="11" y="1" width={1} height={1} />
-                          <rect x="7" y="2" width={1} height={1} />
-                          <rect x="8" y="2" width={1} height={1} />
-                          <rect x="12" y="2" width={1} height={1} />
-                          <rect x="13" y="2" width={1} height={1} />
-                          <rect x="7" y="3" width={1} height={1} />
-                          <rect x="11" y="3" width={1} height={1} />
-                          <rect x="7" y="4" width={1} height={1} />
-                          <rect x="8" y="4" width={1} height={1} />
-                          <rect x="11" y="4" width={1} height={1} />
-                          <rect x="12" y="4" width={1} height={1} />
-                          <rect x="7" y="5" width={1} height={1} />
-                          <rect x="8" y="5" width={1} height={1} />
-                          <rect x="10" y="5" width={1} height={1} />
-                          <rect x="12" y="5" width={1} height={1} />
-                          <rect x="13" y="5" width={1} height={1} />
-                          <rect x="7" y="6" width={1} height={1} />
-                          <rect x="10" y="6" width={1} height={1} />
-                          <rect x="11" y="6" width={1} height={1} />
-                          <rect x="12" y="6" width={1} height={1} />
-                          <rect x="13" y="6" width={1} height={1} />
-                          <rect x="0" y="7" width={1} height={1} />
-                          <rect x="3" y="7" width={1} height={1} />
-                          <rect x="5" y="7" width={1} height={1} />
-                          <rect x="6" y="7" width={1} height={1} />
-                          <rect x="8" y="7" width={1} height={1} />
-                          <rect x="10" y="7" width={1} height={1} />
-                          <rect x="11" y="7" width={1} height={1} />
-                          <rect x="12" y="7" width={1} height={1} />
-                          <rect x="13" y="7" width={1} height={1} />
-                          <rect x="15" y="7" width={1} height={1} />
-                          <rect x="17" y="7" width={1} height={1} />
-                          <rect x="18" y="7" width={1} height={1} />
-                          <rect x="20" y="7" width={1} height={1} />
-                          <rect x="4" y="8" width={1} height={1} />
-                          <rect x="7" y="8" width={1} height={1} />
-                          <rect x="13" y="8" width={1} height={1} />
-                          <rect x="14" y="8" width={1} height={1} />
-                          <rect x="15" y="8" width={1} height={1} />
-                          <rect x="17" y="8" width={1} height={1} />
-                          <rect x="18" y="8" width={1} height={1} />
-                          <rect x="19" y="8" width={1} height={1} />
-                          <rect x="20" y="8" width={1} height={1} />
-                          <rect x="1" y="9" width={1} height={1} />
-                          <rect x="2" y="9" width={1} height={1} />
-                          <rect x="5" y="9" width={1} height={1} />
-                          <rect x="7" y="9" width={1} height={1} />
-                          <rect x="8" y="9" width={1} height={1} />
-                          <rect x="9" y="9" width={1} height={1} />
-                          <rect x="12" y="9" width={1} height={1} />
-                          <rect x="13" y="9" width={1} height={1} />
-                          <rect x="15" y="9" width={1} height={1} />
-                          <rect x="17" y="9" width={1} height={1} />
-                          <rect x="1" y="10" width={1} height={1} />
-                          <rect x="2" y="10" width={1} height={1} />
-                          <rect x="4" y="10" width={1} height={1} />
-                          <rect x="6" y="10" width={1} height={1} />
-                          <rect x="11" y="10" width={1} height={1} />
-                          <rect x="13" y="10" width={1} height={1} />
-                          <rect x="15" y="10" width={1} height={1} />
-                          <rect x="16" y="10" width={1} height={1} />
-                          <rect x="18" y="10" width={1} height={1} />
-                          <rect x="20" y="10" width={1} height={1} />
-                          <rect x="4" y="11" width={1} height={1} />
-                          <rect x="10" y="11" width={1} height={1} />
-                          <rect x="11" y="11" width={1} height={1} />
-                          <rect x="13" y="11" width={1} height={1} />
-                          <rect x="15" y="11" width={1} height={1} />
-                          <rect x="18" y="11" width={1} height={1} />
-                          <rect x="1" y="12" width={1} height={1} />
-                          <rect x="4" y="12" width={1} height={1} />
-                          <rect x="5" y="12" width={1} height={1} />
-                          <rect x="6" y="12" width={1} height={1} />
-                          <rect x="11" y="12" width={1} height={1} />
-                          <rect x="12" y="12" width={1} height={1} />
-                          <rect x="13" y="12" width={1} height={1} />
-                          <rect x="17" y="12" width={1} height={1} />
-                          <rect x="19" y="12" width={1} height={1} />
-                          <rect x="20" y="12" width={1} height={1} />
-                          <rect x="1" y="13" width={1} height={1} />
-                          <rect x="3" y="13" width={1} height={1} />
-                          <rect x="5" y="13" width={1} height={1} />
-                          <rect x="6" y="13" width={1} height={1} />
-                          <rect x="7" y="13" width={1} height={1} />
-                          <rect x="12" y="13" width={1} height={1} />
-                          <rect x="13" y="13" width={1} height={1} />
-                          <rect x="16" y="13" width={1} height={1} />
-                          <rect x="17" y="13" width={1} height={1} />
-                          <rect x="18" y="13" width={1} height={1} />
-                          <rect x="8" y="14" width={1} height={1} />
-                          <rect x="9" y="14" width={1} height={1} />
-                          <rect x="11" y="14" width={1} height={1} />
-                          <rect x="12" y="14" width={1} height={1} />
-                          <rect x="13" y="14" width={1} height={1} />
-                          <rect x="17" y="14" width={1} height={1} />
-                          <rect x="18" y="14" width={1} height={1} />
-                          <rect x="20" y="14" width={1} height={1} />
-                          <rect x="8" y="15" width={1} height={1} />
-                          <rect x="9" y="15" width={1} height={1} />
-                          <rect x="11" y="15" width={1} height={1} />
-                          <rect x="12" y="15" width={1} height={1} />
-                          <rect x="13" y="15" width={1} height={1} />
-                          <rect x="14" y="15" width={1} height={1} />
-                          <rect x="17" y="15" width={1} height={1} />
-                          <rect x="18" y="15" width={1} height={1} />
-                          <rect x="20" y="15" width={1} height={1} />
-                          <rect x="7" y="16" width={1} height={1} />
-                          <rect x="13" y="16" width={1} height={1} />
-                          <rect x="14" y="16" width={1} height={1} />
-                          <rect x="15" y="16" width={1} height={1} />
-                          <rect x="16" y="16" width={1} height={1} />
-                          <rect x="17" y="16" width={1} height={1} />
-                          <rect x="18" y="16" width={1} height={1} />
-                          <rect x="20" y="16" width={1} height={1} />
-                          <rect x="8" y="17" width={1} height={1} />
-                          <rect x="9" y="17" width={1} height={1} />
-                          <rect x="10" y="17" width={1} height={1} />
-                          <rect x="12" y="17" width={1} height={1} />
-                          <rect x="15" y="17" width={1} height={1} />
-                          <rect x="16" y="17" width={1} height={1} />
-                          <rect x="17" y="17" width={1} height={1} />
-                          <rect x="18" y="17" width={1} height={1} />
-                          <rect x="10" y="18" width={1} height={1} />
-                          <rect x="15" y="18" width={1} height={1} />
-                          <rect x="18" y="18" width={1} height={1} />
-                          <rect x="20" y="18" width={1} height={1} />
-                          <rect x="9" y="19" width={1} height={1} />
-                          <rect x="14" y="19" width={1} height={1} />
-                          <rect x="15" y="19" width={1} height={1} />
-                          <rect x="17" y="19" width={1} height={1} />
-                          <rect x="18" y="19" width={1} height={1} />
-                          <rect x="19" y="19" width={1} height={1} />
-                          <rect x="10" y="20" width={1} height={1} />
-                          <rect x="11" y="20" width={1} height={1} />
-                          <rect x="15" y="20" width={1} height={1} />
-                          <rect x="16" y="20" width={1} height={1} />
-                          <rect x="18" y="20" width={1} height={1} />
-                          <rect x="19" y="20" width={1} height={1} />
-                          <rect x="20" y="20" width={1} height={1} />
-                          <rect x="0" y="0" width={7} height={7} />
-                          <rect x="1" y="1" width={5} height={5} fill="#fff" />
-                          <rect x="2" y="2" width={3} height={3} />
-                          <rect x="14" y="0" width={7} height={7} />
-                          <rect x="15" y="1" width={5} height={5} fill="#fff" />
-                          <rect x="16" y="2" width={3} height={3} />
-                          <rect x="0" y="14" width={7} height={7} />
-                          <rect x="1" y="15" width={5} height={5} fill="#fff" />
-                          <rect x="2" y="16" width={3} height={3} />
-                        </g>
-                      </svg>
-                      <span className="w-chip lime">Verified</span>
-                    </div>
-                  </div>
+                  <ProducePassportCover />
                   <div className="w-rows">
                     <div className="w-kv "><span>Passport ID</span><b>AGR-PP-26-00481</b></div>
                     <div className="w-kv "><span>Location</span><b>Asanita, Oyo, Nigeria</b></div>
@@ -479,212 +318,10 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <section className="sec" id="passport">
-        <div className="wrap split">
-          <div className="split__text" data-reveal="">
-            <p className="eyebrow">Digital Produce Passport</p>
-            <h2>Every harvest, <br />with its proof attached</h2>
-            <p>At the end of the season Agrify turns a farm’s verified records into a Digital Produce Passport. Buyers and lenders open it with a link or a QR code and see where the produce was grown, how it was grown and how much was harvested.</p>
-            <dl className="pass-list">
-              <div>
-                <dt>Origin</dt>
-                <dd>Mapped plot boundary and GPS location of every field.</dd>
-              </div>
-              <div>
-                <dt>Practices</dt>
-                <dd>Season records captured by voice, photo or text.</dd>
-              </div>
-              <div>
-                <dt>Checks</dt>
-                <dd>Satellite imagery back to 2020 and field agent visits.</dd>
-              </div>
-              <div>
-                <dt>Compliance</dt>
-                <dd>EUDR due-diligence documents, ready to download.</dd>
-              </div>
-            </dl>
-          </div>
-          <div className="split__media" data-reveal="" style={{ "--d": "120ms" } as CSSProperties}>
-            <div className="tile__panel pass-panel">
-              <div className="w w-pass" data-live="">
-                <div className="w-pass__card">
-                  <small>Digital Produce Passport</small>
-                  <b>Soybean · 4.6 t</b>
-                  <span>2026 season · Greenfield Farms</span>
-                  <div className="w-pass__q">
-                    <svg className="s-qr" viewBox="-2 -2 25 25" aria-label="QR code">
-                      <rect x="-2" y="-2" width={25} height={25} rx="2.5" fill="#fff" />
-                      <g fill="#0d0d0d">
-                        <rect x="11" y="0" width={1} height={1} />
-                        <rect x="11" y="1" width={1} height={1} />
-                        <rect x="7" y="2" width={1} height={1} />
-                        <rect x="8" y="2" width={1} height={1} />
-                        <rect x="12" y="2" width={1} height={1} />
-                        <rect x="13" y="2" width={1} height={1} />
-                        <rect x="7" y="3" width={1} height={1} />
-                        <rect x="11" y="3" width={1} height={1} />
-                        <rect x="7" y="4" width={1} height={1} />
-                        <rect x="8" y="4" width={1} height={1} />
-                        <rect x="11" y="4" width={1} height={1} />
-                        <rect x="12" y="4" width={1} height={1} />
-                        <rect x="7" y="5" width={1} height={1} />
-                        <rect x="8" y="5" width={1} height={1} />
-                        <rect x="10" y="5" width={1} height={1} />
-                        <rect x="12" y="5" width={1} height={1} />
-                        <rect x="13" y="5" width={1} height={1} />
-                        <rect x="7" y="6" width={1} height={1} />
-                        <rect x="10" y="6" width={1} height={1} />
-                        <rect x="11" y="6" width={1} height={1} />
-                        <rect x="12" y="6" width={1} height={1} />
-                        <rect x="13" y="6" width={1} height={1} />
-                        <rect x="0" y="7" width={1} height={1} />
-                        <rect x="3" y="7" width={1} height={1} />
-                        <rect x="5" y="7" width={1} height={1} />
-                        <rect x="6" y="7" width={1} height={1} />
-                        <rect x="8" y="7" width={1} height={1} />
-                        <rect x="10" y="7" width={1} height={1} />
-                        <rect x="11" y="7" width={1} height={1} />
-                        <rect x="12" y="7" width={1} height={1} />
-                        <rect x="13" y="7" width={1} height={1} />
-                        <rect x="15" y="7" width={1} height={1} />
-                        <rect x="17" y="7" width={1} height={1} />
-                        <rect x="18" y="7" width={1} height={1} />
-                        <rect x="20" y="7" width={1} height={1} />
-                        <rect x="4" y="8" width={1} height={1} />
-                        <rect x="7" y="8" width={1} height={1} />
-                        <rect x="13" y="8" width={1} height={1} />
-                        <rect x="14" y="8" width={1} height={1} />
-                        <rect x="15" y="8" width={1} height={1} />
-                        <rect x="17" y="8" width={1} height={1} />
-                        <rect x="18" y="8" width={1} height={1} />
-                        <rect x="19" y="8" width={1} height={1} />
-                        <rect x="20" y="8" width={1} height={1} />
-                        <rect x="1" y="9" width={1} height={1} />
-                        <rect x="2" y="9" width={1} height={1} />
-                        <rect x="5" y="9" width={1} height={1} />
-                        <rect x="7" y="9" width={1} height={1} />
-                        <rect x="8" y="9" width={1} height={1} />
-                        <rect x="9" y="9" width={1} height={1} />
-                        <rect x="12" y="9" width={1} height={1} />
-                        <rect x="13" y="9" width={1} height={1} />
-                        <rect x="15" y="9" width={1} height={1} />
-                        <rect x="17" y="9" width={1} height={1} />
-                        <rect x="1" y="10" width={1} height={1} />
-                        <rect x="2" y="10" width={1} height={1} />
-                        <rect x="4" y="10" width={1} height={1} />
-                        <rect x="6" y="10" width={1} height={1} />
-                        <rect x="11" y="10" width={1} height={1} />
-                        <rect x="13" y="10" width={1} height={1} />
-                        <rect x="15" y="10" width={1} height={1} />
-                        <rect x="16" y="10" width={1} height={1} />
-                        <rect x="18" y="10" width={1} height={1} />
-                        <rect x="20" y="10" width={1} height={1} />
-                        <rect x="4" y="11" width={1} height={1} />
-                        <rect x="10" y="11" width={1} height={1} />
-                        <rect x="11" y="11" width={1} height={1} />
-                        <rect x="13" y="11" width={1} height={1} />
-                        <rect x="15" y="11" width={1} height={1} />
-                        <rect x="18" y="11" width={1} height={1} />
-                        <rect x="1" y="12" width={1} height={1} />
-                        <rect x="4" y="12" width={1} height={1} />
-                        <rect x="5" y="12" width={1} height={1} />
-                        <rect x="6" y="12" width={1} height={1} />
-                        <rect x="11" y="12" width={1} height={1} />
-                        <rect x="12" y="12" width={1} height={1} />
-                        <rect x="13" y="12" width={1} height={1} />
-                        <rect x="17" y="12" width={1} height={1} />
-                        <rect x="19" y="12" width={1} height={1} />
-                        <rect x="20" y="12" width={1} height={1} />
-                        <rect x="1" y="13" width={1} height={1} />
-                        <rect x="3" y="13" width={1} height={1} />
-                        <rect x="5" y="13" width={1} height={1} />
-                        <rect x="6" y="13" width={1} height={1} />
-                        <rect x="7" y="13" width={1} height={1} />
-                        <rect x="12" y="13" width={1} height={1} />
-                        <rect x="13" y="13" width={1} height={1} />
-                        <rect x="16" y="13" width={1} height={1} />
-                        <rect x="17" y="13" width={1} height={1} />
-                        <rect x="18" y="13" width={1} height={1} />
-                        <rect x="8" y="14" width={1} height={1} />
-                        <rect x="9" y="14" width={1} height={1} />
-                        <rect x="11" y="14" width={1} height={1} />
-                        <rect x="12" y="14" width={1} height={1} />
-                        <rect x="13" y="14" width={1} height={1} />
-                        <rect x="17" y="14" width={1} height={1} />
-                        <rect x="18" y="14" width={1} height={1} />
-                        <rect x="20" y="14" width={1} height={1} />
-                        <rect x="8" y="15" width={1} height={1} />
-                        <rect x="9" y="15" width={1} height={1} />
-                        <rect x="11" y="15" width={1} height={1} />
-                        <rect x="12" y="15" width={1} height={1} />
-                        <rect x="13" y="15" width={1} height={1} />
-                        <rect x="14" y="15" width={1} height={1} />
-                        <rect x="17" y="15" width={1} height={1} />
-                        <rect x="18" y="15" width={1} height={1} />
-                        <rect x="20" y="15" width={1} height={1} />
-                        <rect x="7" y="16" width={1} height={1} />
-                        <rect x="13" y="16" width={1} height={1} />
-                        <rect x="14" y="16" width={1} height={1} />
-                        <rect x="15" y="16" width={1} height={1} />
-                        <rect x="16" y="16" width={1} height={1} />
-                        <rect x="17" y="16" width={1} height={1} />
-                        <rect x="18" y="16" width={1} height={1} />
-                        <rect x="20" y="16" width={1} height={1} />
-                        <rect x="8" y="17" width={1} height={1} />
-                        <rect x="9" y="17" width={1} height={1} />
-                        <rect x="10" y="17" width={1} height={1} />
-                        <rect x="12" y="17" width={1} height={1} />
-                        <rect x="15" y="17" width={1} height={1} />
-                        <rect x="16" y="17" width={1} height={1} />
-                        <rect x="17" y="17" width={1} height={1} />
-                        <rect x="18" y="17" width={1} height={1} />
-                        <rect x="10" y="18" width={1} height={1} />
-                        <rect x="15" y="18" width={1} height={1} />
-                        <rect x="18" y="18" width={1} height={1} />
-                        <rect x="20" y="18" width={1} height={1} />
-                        <rect x="9" y="19" width={1} height={1} />
-                        <rect x="14" y="19" width={1} height={1} />
-                        <rect x="15" y="19" width={1} height={1} />
-                        <rect x="17" y="19" width={1} height={1} />
-                        <rect x="18" y="19" width={1} height={1} />
-                        <rect x="19" y="19" width={1} height={1} />
-                        <rect x="10" y="20" width={1} height={1} />
-                        <rect x="11" y="20" width={1} height={1} />
-                        <rect x="15" y="20" width={1} height={1} />
-                        <rect x="16" y="20" width={1} height={1} />
-                        <rect x="18" y="20" width={1} height={1} />
-                        <rect x="19" y="20" width={1} height={1} />
-                        <rect x="20" y="20" width={1} height={1} />
-                        <rect x="0" y="0" width={7} height={7} />
-                        <rect x="1" y="1" width={5} height={5} fill="#fff" />
-                        <rect x="2" y="2" width={3} height={3} />
-                        <rect x="14" y="0" width={7} height={7} />
-                        <rect x="15" y="1" width={5} height={5} fill="#fff" />
-                        <rect x="16" y="2" width={3} height={3} />
-                        <rect x="0" y="14" width={7} height={7} />
-                        <rect x="1" y="15" width={5} height={5} fill="#fff" />
-                        <rect x="2" y="16" width={3} height={3} />
-                      </g>
-                    </svg>
-                    <span className="w-chip lime">Verified</span>
-                  </div>
-                </div>
-                <div className="w-rows">
-                  <div className="w-kv "><span>Passport ID</span><b>AGR-PP-26-00481</b></div>
-                  <div className="w-kv "><span>Location</span><b>Asanita, Oyo, Nigeria</b></div>
-                  <div className="w-kv "><span>Harvested</span><b>14 Sep 2026</b></div>
-                  <div className="w-kv "><span>EUDR documents</span><b>Ready to download</b></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
       <section className="sec" id="apps">
         <div className="wrap">
           <div className="head" data-reveal="">
-            <p className="eyebrow">Products</p>
-            <h2>Built for everyone <br />who depends on agriculture</h2>
+            <h2>Built for the key players <br />in food production and distribution</h2>
             <p>Mobile apps for the people in the field, and web workspaces for the businesses that buy from and lend to them. All of them read from the same evidence.</p>
           </div>
           <div className="apps"><Link className="app app--phone" href="/farmers" data-reveal="" style={{ "--d": "0ms" } as CSSProperties}>
@@ -943,7 +580,6 @@ export default function HomePage() {
       <section className="sec" id="why">
         <div className="wrap split">
           <div className="split__text" data-reveal="">
-            <p className="eyebrow">Why now</p>
             <h2>The world needs better evidence of how agriculture works</h2>
             <p>Expectations are rising on every side: responsible sourcing, access to agricultural finance and environmental accountability. 1 in 2 US consumers want to know where their food comes from and how it was farmed, and new rules are turning that proof into a requirement.</p>
           </div>
@@ -960,7 +596,6 @@ export default function HomePage() {
       <section className="band" id="technology">
         <div className="wrap">
           <div className="head head--wide" data-reveal="">
-            <p className="eyebrow">Under the hood</p>
             <h2>Four ways of collecting evidence. <br />One verified record for every farm.</h2>
             <p>Every record is built from four independent sources, so no single claim has to be taken on trust.</p>
           </div>
@@ -1121,7 +756,7 @@ export default function HomePage() {
       <section className="sec sec--center cta" id="contact">
         <div className="wrap" data-reveal="">
           <h2>Put trusted agricultural evidence <br />to work</h2>
-          <div className="actions actions--center"><a className="btn" href={demoLink}>Request a demo</a></div>
+          <div className="actions actions--center"><Link className="btn" href={getStartedLink}>Get started</Link></div>
         </div>
       </section>
     </main>
