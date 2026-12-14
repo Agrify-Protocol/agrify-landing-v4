@@ -7,9 +7,11 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
+const headline = "The agentic AI for traceable, profitable and sustainable agriculture.";
+
 export const metadata: Metadata = {
   title: "Agrify — AI-powered farm intelligence",
-  description: "Agrify turns scattered farm records into trusted, verifiable evidence using AI, satellites and field verification.",
+  description: headline,
   openGraph: { images: ["/marketing/hero/home.webp"] },
 };
 
@@ -19,7 +21,7 @@ export default function HomePage() {
       <section className="hero" id="top" data-dark="">
         <Image unoptimized loading="eager" className="hero__img" alt="" width={3840} height={2147} fetchPriority="high" src="/marketing/hero/home.webp" />
         <div className="wrap hero__copy">
-          <h1>AI-powered farm intelligence for traceable, profitable and sustainable farming</h1>
+          <h1>{headline}</h1>
           <div className="actions"><a className="btn btn--white" href="#about">Learn more</a></div>
         </div>
       </section>
