@@ -7,7 +7,7 @@ import type { CSSProperties } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
-const headline = "Agentic Intelligence For Traceable, Sustainable and Profitable Farming";
+const headline = "Agentic AI for sustainable farming, trusted sourcing and agricultural finance";
 
 export const metadata: Metadata = {
   title: "Agrify — AI-powered farm intelligence",
