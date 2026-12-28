@@ -75,6 +75,7 @@ export function MarketingMotion() {
     const observers: (ResizeObserver | IntersectionObserver)[] = [];
     const timers: number[] = [];
     let frame = 0;
+    let revealFrame = 0;
 
     const phones = document.querySelectorAll<HTMLElement>(".ph");
     const scalePhone = (phone: HTMLElement) => {
@@ -94,20 +95,41 @@ export function MarketingMotion() {
     const ecosystem = document.querySelector<HTMLElement>(".ecosys");
     const playEcosystem = ecosystem ? setupEcosystem(ecosystem, reduced, signal) : undefined;
     if ("IntersectionObserver" in window) {
-      const reveal = new IntersectionObserver((entries, observer) => {
-        entries.forEach(({ target, isIntersecting }) => {
-          if (!isIntersecting) return;
-          target.classList.add("in");
-          observer.unobserve(target);
+      const pending = new Set(document.querySelectorAll("[data-reveal], [data-fan]"));
+      const reveal = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting, boundingClientRect }) => {
+          if (isIntersecting || boundingClientRect.top < 0) show(target);
         });
       }, { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
-      document.querySelectorAll("[data-reveal], [data-fan]").forEach((target) => reveal.observe(target));
+      function show(target: Element) {
+        target.classList.add("in");
+        reveal.unobserve(target);
+        pending.delete(target);
+      }
+      pending.forEach((target) => reveal.observe(target));
+
+      // Jump links can skip a reveal target without intersecting it.
+      const revealPassedContent = () => {
+        if (revealFrame || !pending.size) return;
+        revealFrame = requestAnimationFrame(() => {
+          revealFrame = 0;
+          const revealLine = window.innerHeight * 0.88;
+          const passed = [...pending].filter((target) => target.getBoundingClientRect().top < revealLine);
+          passed.forEach(show);
+        });
+      };
+      window.addEventListener("scroll", revealPassedContent, { passive: true, signal });
 
       const live = new IntersectionObserver((entries) => {
         entries.forEach(({ target, isIntersecting }) => target.classList.toggle("is-on", isIntersecting));
       }, { threshold: 0.25 });
       document.querySelectorAll(".ph--live, [data-live]").forEach((target) => live.observe(target));
-      observers.push(reveal, live);
+
+      const loops = new IntersectionObserver((entries) => {
+        entries.forEach(({ target, isIntersecting }) => target.classList.toggle("is-playing", isIntersecting));
+      });
+      document.querySelectorAll(".marquee, .hero, .phero, .art").forEach((target) => loops.observe(target));
+      observers.push(reveal, live, loops);
       root.classList.add("motion-ready");
 
       const ecosystemList = ecosystem?.querySelector(".ecosys__list");
@@ -175,6 +197,7 @@ export function MarketingMotion() {
       observers.forEach((observer) => observer.disconnect());
       timers.forEach((timer) => window.clearInterval(timer));
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(revealFrame);
       root.classList.remove("motion-ready");
     };
   }, []);

@@ -19,7 +19,8 @@ export default function FinanciersPage() {
         description="See verified production and stored inventory before you lend. Agrify does not lend; you make every decision."
         action={{ href: roleDestinations.financier, label: "Get started", opensEmail: true }}
       />
-      <section className="gains-sec">
+      <section className="gains-sec" aria-labelledby="gains-heading">
+        <h2 className="visually-hidden" id="gains-heading">What you get with Agrify</h2>
         <div className="wrap gains">
           <article data-reveal="" style={{ "--d": "0ms" } as CSSProperties}>
             <h3>See before you lend</h3>

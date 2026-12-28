@@ -22,7 +22,9 @@ export function MarketingHeader() {
     if (!nav) return;
 
     const darkSections = Array.from(document.querySelectorAll("[data-dark]"));
+    let surfaceFrame = 0;
     function updateSurface() {
+      surfaceFrame = 0;
       if (!nav) return;
       const navCenter = nav.offsetHeight / 2;
       const overDark = darkSections.some((section) => {
@@ -30,6 +32,9 @@ export function MarketingHeader() {
         return top < navCenter && bottom > navCenter;
       });
       setSurface(!overDark ? " is-light" : window.scrollY > 24 ? " is-dark" : "");
+    }
+    function scheduleSurfaceUpdate() {
+      if (!surfaceFrame) surfaceFrame = requestAnimationFrame(updateSurface);
     }
 
     const mobile = window.matchMedia("(max-width: 900px)");
@@ -44,14 +49,15 @@ export function MarketingHeader() {
     }
 
     updateSurface();
-    window.addEventListener("scroll", updateSurface, { passive: true });
-    window.addEventListener("resize", updateSurface);
+    window.addEventListener("scroll", scheduleSurfaceUpdate, { passive: true });
+    window.addEventListener("resize", scheduleSurfaceUpdate);
     mobile.addEventListener("change", closeMobileAtDesktop);
     document.addEventListener("pointerdown", closeOnOutsideClick);
     return () => {
       window.clearTimeout(hoverTimer.current);
-      window.removeEventListener("scroll", updateSurface);
-      window.removeEventListener("resize", updateSurface);
+      cancelAnimationFrame(surfaceFrame);
+      window.removeEventListener("scroll", scheduleSurfaceUpdate);
+      window.removeEventListener("resize", scheduleSurfaceUpdate);
       mobile.removeEventListener("change", closeMobileAtDesktop);
       document.removeEventListener("pointerdown", closeOnOutsideClick);
     };

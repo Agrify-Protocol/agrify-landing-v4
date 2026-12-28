@@ -11,7 +11,7 @@ export function VisitPhotos() {
     <div className="w-photos">
       {photos.map(({ file, alt, height }) => (
         <i key={file}>
-          <Image src={`/marketing/farm/${file}.jpeg`} alt={alt} width={480} height={height} unoptimized />
+          <Image src={`/marketing/farm/${file}.webp`} alt={alt} width={480} height={height} loading="lazy" unoptimized />
         </i>
       ))}
     </div>
