@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { MarketingMotion } from "@/components/marketing/MarketingMotion";
+import { backdrops } from "@/components/marketing/backdrops";
 import { roleDestinations } from "@/components/marketing/links";
 import { StartHeader } from "./StartHeader";
 
@@ -14,34 +15,26 @@ const roles = [
   {
     title: "Farmer",
     description: "Record your season and build a farm passport",
-    artwork: "farmers",
-    width: 2560,
-    height: 1707,
+    artwork: backdrops.farmers,
     href: roleDestinations.farmer,
   },
   {
     title: "Field agent",
     description: "Map plots and verify farms in your area",
-    artwork: "field-agent",
-    width: 1920,
-    height: 2560,
+    artwork: backdrops.fieldAgent,
     href: roleDestinations.fieldAgent,
     email: true,
   },
   {
     title: "Buyer",
     description: "Source verified produce, traced to the plot",
-    artwork: "buyers",
-    width: 2070,
-    height: 1380,
+    artwork: backdrops.buyers,
     href: roleDestinations.buyer,
   },
   {
     title: "Financier",
     description: "Lend against verified production",
-    artwork: "financiers",
-    width: 2560,
-    height: 1707,
+    artwork: backdrops.financiers,
     href: roleDestinations.financier,
     email: true,
   },
@@ -55,7 +48,7 @@ export default function GetStartedPage() {
         <div className="wrap">
           <h1 className="start__h" data-reveal>Select your role</h1>
           <div className="start__grid">
-            {roles.map(({ title, description, artwork, width, height, href, email }, index) => (
+            {roles.map(({ title, description, artwork, href, email }, index) => (
               <a
                 key={title}
                 className="role"
@@ -66,7 +59,7 @@ export default function GetStartedPage() {
               >
                 <article className="role__content">
                   <span className="role__img">
-                    <Image src={`/marketing/backdrop/${artwork}.webp`} alt="" width={width} height={height} unoptimized />
+                    <Image {...artwork} alt="" loading="lazy" unoptimized />
                   </span>
                   <div className="role__text">
                     <h2>{title}</h2>

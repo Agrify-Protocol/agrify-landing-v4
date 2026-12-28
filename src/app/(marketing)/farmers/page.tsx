@@ -1,3 +1,4 @@
+import { FarmerOpportunitiesPreview, SupplierRecordsPreview } from "@/components/marketing/FarmerAppPreviews";
 import { ProducePassportCover } from "@/components/marketing/ProducePassportCover";
 import { VoiceWaveform } from "@/components/marketing/VoiceWaveform";
 import { roleDestinations } from "@/components/marketing/links";
@@ -20,7 +21,8 @@ export default function FarmersPage() {
         description="Farm management software for every kind of farm, from smallholders and cooperatives to aggregators and large commercial farms. Record the season by voice, photo or text and turn it into evidence buyers and lenders trust."
         action={{ href: roleDestinations.farmer, label: "Join free" }}
       />
-      <section className="gains-sec">
+      <section className="gains-sec" aria-labelledby="gains-heading">
+        <h2 className="visually-hidden" id="gains-heading">What you get with Agrify</h2>
         <div className="wrap gains">
           <article data-reveal="" style={{ "--d": "0ms" } as CSSProperties}>
             <h3>Farm better</h3>
@@ -114,14 +116,14 @@ export default function FarmersPage() {
                 <div className="w w-opps" data-live="">
                   <div className="w-top"><b>Matched to your farm</b><span className="w-chip ">3 new</span></div>
                   <div className="w-opp o1">
-                    <span className="w-av">SI</span>
-                    <div><b>Oyo Soybean Pre-Financing 2027</b><small>Stanbic IBTC · per applicant</small></div>
+                    <span className="w-av">MA</span>
+                    <div><b>Oyo Soybean Pre-Financing 2027</b><small>Meridian Agri Bank · per applicant</small></div>
                     <strong>$20k – $150k</strong>
                     <span className="w-chip lime">You qualify</span>
                   </div>
                   <div className="w-opp o2">
-                    <span className="w-av">HM</span>
-                    <div><b>Grade 1 soybean for Ibadan mill</b><small>Harvest Mills · pickup from Asanita store</small></div>
+                    <span className="w-av">GM</span>
+                    <div><b>Grade 1 soybean for Ibadan mill</b><small>Goldfield Mills · pickup from Asanita store</small></div>
                     <strong>75 t</strong>
                     <span className="w-chip orange">Negotiating</span>
                   </div>
@@ -161,19 +163,13 @@ export default function FarmersPage() {
         </div>
       </section>
       <section className="sec" id="aggregators">
-        <div className="wrap split">
+        <div className="wrap split split--flip">
           <div className="split__text" data-reveal="">
             <h2>Every member’s harvest, in one view</h2>
             <p>Your members record in the app. You see the whole collective: who is verified, what is missing and how much verified volume you can sell.</p>
           </div>
           <div className="split__media" data-reveal="" style={{ "--d": "120ms" } as CSSProperties}>
-            <div className="media media--w " data-regs="">
-              <p className="media__t">Asanita Soybean Project</p>
-              <div className="fig"><span>Members</span><b>128</b></div>
-              <div className="fig on"><span>Verified volume</span><b>86.2 t</b></div>
-              <div className="fig"><span>Passports issued</span><b>41</b></div>
-              <div className="fig"><span>Records missing</span><b>7 members</b></div>
-            </div>
+            <SupplierRecordsPreview />
           </div>
         </div>
       </section>
@@ -181,86 +177,10 @@ export default function FarmersPage() {
         <div className="wrap split">
           <div className="split__text" data-reveal="">
             <h2>Buyers come to you</h2>
-            <p>Buyers post what they need on Agrify. Requests that match your crop and area reach you, and your passport shows them what you grew.</p>
+            <p>Buyers post what they need on Agrify. Requests that match your crop and area reach you as opportunities, and your passport shows them what you grew.</p>
           </div>
           <div className="split__media" data-reveal="" style={{ "--d": "120ms" } as CSSProperties}>
-            <div className="media media--w " data-regs="">
-              <p className="media__t">Requests for your crops</p>
-              <div className="fig on"><span>Soybean · 5 t · Ibadan</span><b>Due 30 Jun</b></div>
-              <div className="fig"><span>Yellow maize · 2 t · Oyo</span><b>Due 12 Jul</b></div>
-              <div className="fig"><span>Sorghum · 8 t · Kaduna</span><b>Due 2 Aug</b></div>
-              <div className="fig"><span>Cassava · 20 t · Ogun</span><b>Due 18 Aug</b></div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="sec">
-        <div className="wrap">
-          <div className="head" data-reveal="">
-            <h2>Crops, livestock, <br />poultry or fish</h2>
-            <p>Pick what you farm when you sign up. Your tasks, records and passport follow its stages.</p>
-          </div>
-          <div className="kinds">
-            <article className="kind" data-reveal="" style={{ "--d": "0ms" } as CSSProperties}>
-              <div className="kind__flow">
-                <span className="w-chip">Planting</span>
-                <svg className="chev" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M3.5 1.5 7 5l-3.5 3.5" />
-                </svg>
-                <span className="w-chip lime">Growing</span>
-                <svg className="chev" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M3.5 1.5 7 5l-3.5 3.5" />
-                </svg>
-                <span className="w-chip">Harvesting</span>
-              </div>
-              <h3>Crops</h3>
-              <p>Grains, legumes, vegetables and tree crops</p>
-            </article>
-            <article className="kind" data-reveal="" style={{ "--d": "70ms" } as CSSProperties}>
-              <div className="kind__flow">
-                <span className="w-chip">Breeding</span>
-                <svg className="chev" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M3.5 1.5 7 5l-3.5 3.5" />
-                </svg>
-                <span className="w-chip lime">Rearing</span>
-                <svg className="chev" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M3.5 1.5 7 5l-3.5 3.5" />
-                </svg>
-                <span className="w-chip">Sale</span>
-              </div>
-              <h3>Livestock</h3>
-              <p>Cattle, goats, sheep and pigs</p>
-            </article>
-            <article className="kind" data-reveal="" style={{ "--d": "140ms" } as CSSProperties}>
-              <div className="kind__flow">
-                <span className="w-chip">Stocking</span>
-                <svg className="chev" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M3.5 1.5 7 5l-3.5 3.5" />
-                </svg>
-                <span className="w-chip lime">Rearing</span>
-                <svg className="chev" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M3.5 1.5 7 5l-3.5 3.5" />
-                </svg>
-                <span className="w-chip">Sale</span>
-              </div>
-              <h3>Poultry</h3>
-              <p>Broilers, layers and eggs</p>
-            </article>
-            <article className="kind" data-reveal="" style={{ "--d": "210ms" } as CSSProperties}>
-              <div className="kind__flow">
-                <span className="w-chip">Stocking</span>
-                <svg className="chev" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M3.5 1.5 7 5l-3.5 3.5" />
-                </svg>
-                <span className="w-chip lime">Grow-out</span>
-                <svg className="chev" viewBox="0 0 10 10" aria-hidden="true">
-                  <path d="M3.5 1.5 7 5l-3.5 3.5" />
-                </svg>
-                <span className="w-chip">Harvesting</span>
-              </div>
-              <h3>Fish</h3>
-              <p>Catfish, tilapia and other fish ponds</p>
-            </article>
+            <FarmerOpportunitiesPreview />
           </div>
         </div>
       </section>

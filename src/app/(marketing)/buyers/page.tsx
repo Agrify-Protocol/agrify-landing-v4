@@ -18,7 +18,8 @@ export default function BuyersPage() {
         description="Verified suppliers, sourcing requests and plot-level traceability in one workspace. Find farms that meet your specification, compare offers and pay through escrow."
         action={{ href: roleDestinations.buyer, label: "Submit sourcing request" }}
       />
-      <section className="gains-sec">
+      <section className="gains-sec" aria-labelledby="gains-heading">
+        <h2 className="visually-hidden" id="gains-heading">What you get with Agrify</h2>
         <div className="wrap gains">
           <article data-reveal="" style={{ "--d": "0ms" } as CSSProperties}>
             <h3>Find verified suppliers</h3>

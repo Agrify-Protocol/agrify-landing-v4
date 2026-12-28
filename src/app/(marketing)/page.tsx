@@ -2,6 +2,7 @@ import { ProducePassportCover } from "@/components/marketing/ProducePassportCove
 import { VoiceWaveform } from "@/components/marketing/VoiceWaveform";
 import Image from "next/image";
 import { PartnerLogos } from "@/components/marketing/PartnerLogos";
+import { backdrops } from "@/components/marketing/backdrops";
 import { getStartedLink } from "@/components/marketing/links";
 import type { CSSProperties } from "react";
 import Link from "next/link";
@@ -10,7 +11,7 @@ import type { Metadata } from "next";
 const headline = "Agentic AI for sustainable farming, trusted sourcing and agricultural finance";
 
 export const metadata: Metadata = {
-  title: "Agrify — AI-powered farm intelligence",
+  title: "Agrify — Agentic AI for farming, sourcing and agricultural finance",
   description: headline,
   openGraph: { images: ["/marketing/hero/home.webp"] },
 };
@@ -102,7 +103,7 @@ export default function HomePage() {
             </div>
             <div className="stage" data-stage="">
               <div className="scene on" data-k="farmers" aria-hidden="false">
-                <Image src="/marketing/backdrop/farmers.webp" alt="" width={2560} height={1707} unoptimized />
+                <Image {...backdrops.farmers} alt="" loading="lazy" unoptimized />
                 <div className="shell shell--scene sv-farm" data-live="">
                   <div className="shell__head">
                     <svg className="i " viewBox="0 0 16 16" aria-hidden="true">
@@ -127,7 +128,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="scene" data-k="agents" aria-hidden="true">
-                <Image src="/marketing/backdrop/field-agent.webp" alt="" width={1920} height={2560} unoptimized />
+                <Image {...backdrops.fieldAgent} alt="" loading="lazy" unoptimized />
                 <div className="shell shell--scene sv-agent" data-live="">
                   <div className="shell__head">
                     <svg className="i " viewBox="0 0 16 16" aria-hidden="true">
@@ -160,7 +161,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="scene" data-k="buyers" aria-hidden="true">
-                <Image src="/marketing/backdrop/buyers.webp" alt="" width={2070} height={1380} unoptimized />
+                <Image {...backdrops.buyers} alt="" loading="lazy" unoptimized />
                 <div className="shell shell--scene sv-buy" data-live="">
                   <div className="shell__head">
                     <svg className="i " viewBox="0 0 16 16" aria-hidden="true">
@@ -182,7 +183,7 @@ export default function HomePage() {
                 </div>
               </div>
               <div className="scene" data-k="financiers" aria-hidden="true">
-                <Image src="/marketing/backdrop/financiers.webp" alt="" width={2560} height={1707} unoptimized />
+                <Image {...backdrops.financiers} alt="" loading="lazy" unoptimized />
                 <div className="shell shell--scene sv-lend" data-live="">
                   <div className="shell__head">
                     <svg className="i " viewBox="0 0 16 16" aria-hidden="true">

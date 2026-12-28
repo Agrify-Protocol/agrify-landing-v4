@@ -11,7 +11,7 @@ type ProductHeroProps = {
 export function ProductHero({ image, title, description, action }: ProductHeroProps) {
   return (
     <section className="phero" id="top" data-dark>
-      <Image className="phero__img" src={image} alt="" width={2912} height={1632} loading="eager" fetchPriority="high" unoptimized />
+      <Image className="phero__img" src={image} alt="" width={2400} height={1346} loading="eager" fetchPriority="high" unoptimized />
       <div className="wrap phero__copy">
         <h1>{title}</h1>
         <p className="lead">{description}</p>

@@ -3,7 +3,7 @@ import Image from "next/image";
 export function ProducePassportCover() {
   return (
     <div className="w-pass__card">
-      <Image className="w-pass__img" src="/marketing/farm/soybeans.jpeg" alt="" width={599} height={900} unoptimized />
+      <Image className="w-pass__img" src="/marketing/farm/soybeans.webp" alt="" width={599} height={900} loading="lazy" unoptimized />
       <small>Digital Produce Passport</small>
       <b>Soybean · 4.6 t</b>
       <span>2026 season · Greenfield Farms</span>

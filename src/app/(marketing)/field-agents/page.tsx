@@ -19,7 +19,8 @@ export default function FieldAgentsPage() {
         description="Register farmers, walk boundaries and carry out the checks buyers and lenders ask for."
         action={{ href: roleDestinations.fieldAgent, label: "Apply now", opensEmail: true }}
       />
-      <section className="gains-sec">
+      <section className="gains-sec" aria-labelledby="gains-heading">
+        <h2 className="visually-hidden" id="gains-heading">What you get with Agrify</h2>
         <div className="wrap gains">
           <article data-reveal="" style={{ "--d": "0ms" } as CSSProperties}>
             <h3>Work with structure</h3>

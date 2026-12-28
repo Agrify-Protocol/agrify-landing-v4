@@ -9,7 +9,7 @@ export function MarketingFooter() {
   return (
     <footer className="foot" data-foot>
       <div className="foot__land" aria-hidden="true">
-        <Image unoptimized className="foot__img" alt="" width={2912} height={1632} loading="lazy" src="/marketing/footer/footer.webp" />
+        <Image unoptimized className="foot__img" alt="" width={2400} height={1346} loading="lazy" src="/marketing/footer/footer.webp" />
         <div className="foot__fade" />
       </div>
       <div className="foot__wrap">
